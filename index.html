@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="An interactive response to Ursula K. Le Guin’s The Ones Who Walk Away from Omelas.">
+    <title>What Omelas Keeps</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body id="top">
+    <header class="mast">
+      <a class="brand" href="#top">What Omelas Keeps</a>
+      <nav aria-label="Chapters">
+        <a href="#festival">Festival</a>
+        <a href="#room">Room</a>
+        <a href="#road">Road</a>
+      </nav>
+    </header>
+
+    <main>
+
+      <section class="hero" aria-labelledby="title">
+        <div class="sun" aria-hidden="true"></div>
+        <div class="skyline" aria-hidden="true"></div>
+        <p class="eyebrow">Human as Spectacle · ENGL 1302</p>
+        <h1 id="title">What<br>Omelas Keeps</h1>
+        <p class="lede">The city has opened its gates for the festival. Walk in as a guest. Leave when you decide you’ve seen enough.</p>
+        <a class="button" href="#festival">Enter the city</a>
+      </section>
+
+      <section class="scene split festival" id="festival">
+        <div>
+          <p class="eyebrow">The festival</p>
+          <h2>Someone saves you a seat.</h2>
+          <p>A woman slides down the stone bench to make room. From here you can see the riders gathering at the far end of the field. You cheer when she cheers, a little late at first, then right on time.</p>
+          <p>On your way out she asks whether you’ve seen the room. She offers to show you. You follow her because you already trust her.</p>
+          <a class="button" href="#room">Follow her</a>
+        </div>
+        <div class="art lanterns" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </section>
+
+      <section class="scene split room" id="room">
+        <div class="art door" aria-hidden="true">
+          <span></span>
+        </div>
+        <div>
+          <p class="eyebrow">The room</p>
+          <h2>She keeps her voice down.</h2>
+          <p>There’s a child inside. You hear a shoe scrape the floor and realize you’re still holding the ribbon someone handed you at the festival.</p>
+          <details>
+            <summary>Ask her why the door is locked</summary>
+            <p>“If we let the child out, we lose the city,” she says. Then she notices the ribbon in your hand and tells you she used to collect those.</p>
+          </details>
+          <p>Upstairs, someone is saving you a seat again.</p>
+          <a class="button" href="#road">Go back upstairs</a>
+        </div>
+      </section>
+
+      <section class="scene road" id="road">
+        <p class="eyebrow">The road</p>
+        <h2>There’s still time to catch the race.</h2>
+        <p>At the top of the stairs, you can hear people calling the riders by name. Down the other street, the houses get farther apart until there aren’t any.</p>
+        <fieldset class="ending-options">
+          <legend>Which way do you go?</legend>
+          <div class="choices">
+            <button type="button" data-ending="stay" aria-pressed="false">Return to the festival</button>
+            <button type="button" data-ending="walk" aria-pressed="false">Walk out of Omelas</button>
+          </div>
+        </fieldset>
+        <p class="response" id="ending" aria-live="polite"></p>
+        <noscript>
+          <details>
+            <summary>Return to the festival</summary>
+            <p>When the riders pass, you stand with everyone else. The woman holds your seat with her hand.</p>
+          </details>
+          <details>
+            <summary>Walk out of Omelas</summary>
+            <p>By the time you can no longer hear the bells, you realize you still have the ribbon. You carry it the rest of the way.</p>
+          </details>
+        </noscript>
+      </section>
+    </main>
+
+    <footer>
+      <p>An interactive response to Ursula K. Le Guin’s <cite>The Ones Who Walk Away from Omelas</cite>.</p>
+      <p><a href="#top">Return to the beginning</a></p>
+    </footer>
+    <script src="story.js" defer></script>
+  </body>
+</html>
