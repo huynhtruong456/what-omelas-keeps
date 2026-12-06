@@ -6,6 +6,7 @@
     <meta name="description" content="Spend a day in Omelas in this interactive response to Ursula K. Le Guin’s short story.">
     <title>What Omelas Keeps</title>
     <link rel="stylesheet" href="style.css">
+    <script src="assets/gsap.min.js" defer></script>
     <script src="story.js" defer></script>
   </head>
   <body>
@@ -16,7 +17,11 @@
 
     <main>
       <section class="hero" id="opening" aria-labelledby="title">
-        <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-art scenery" aria-hidden="true">
+          <span class="sun-disc"></span>
+          <span class="rooftops"></span>
+          <span class="sea"></span>
+        </div>
         <p class="eyebrow">The Summer Festival</p>
         <h1 id="title">What<br>Omelas Keeps</h1>
         <p class="lede">You arrive in Omelas on the morning of the festival. All you know about the city is what the invitation said: come hungry, wear comfortable shoes, and leave room for dancing.</p>
@@ -26,7 +31,7 @@
 
       <section class="story" id="story" aria-labelledby="chapter-title" hidden>
         <div class="story-inner">
-          <div class="story-art" aria-hidden="true"></div>
+          <div class="story-art scenery" aria-hidden="true"></div>
           <div class="scene-copy">
             <h2 id="chapter-title" tabindex="-1"></h2>
             <div id="chapter-text"></div>

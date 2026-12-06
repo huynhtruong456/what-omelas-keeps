@@ -160,23 +160,44 @@ const text = document.querySelector("#chapter-text");
 const options = document.querySelector("#choices");
 const start = document.querySelector("#start");
 const restart = document.querySelector("#restart");
-const storyPanel = story.querySelector(".story-inner");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const storyArt = story.querySelector(".story-art");
+const motion = window.gsap?.matchMedia();
 let chapterIndex = 0;
 let decisions = {};
-let sceneTransition;
 
-function animateScene(panel) {
-  sceneTransition?.cancel();
-  if (reduceMotion.matches || typeof panel.animate !== "function") return;
+const scenery = {
+  festival: { layers: ["rooftops", "lantern", "lantern", "lantern"], target: ".lantern", movement: { rotation: -9, opacity: .55 } },
+  square: { layers: ["rooftops", "banner", "fountain"], target: ".banner", movement: { skewX: -12, scaleX: .82 } },
+  secret: { layers: ["stairs", "doorway", "light-beam"], target: ".light-beam", movement: { opacity: .2, scaleX: .65 } },
+  landing: { layers: ["doorway", "latch"], target: ".latch", movement: { x: -7, opacity: .45 } },
+  room: { layers: ["doorway", "light-beam", "cup"], target: ".light-beam", movement: { x: -24, opacity: .18 } },
+  bargain: { layers: ["counter", "candle"], target: ".candle", movement: { scaleY: .75, opacity: .55 } },
+  bakery: { layers: ["counter", "loaf", "loaf", "steam"], target: ".steam", movement: { y: 22, opacity: .1 } },
+  road: { layers: ["moon", "hills", "path", "cloud"], target: ".cloud", movement: { xPercent: -70, opacity: .35 } },
+  stay: { layers: ["counter", "cup", "ripple"], target: ".ripple", movement: { scaleX: .3, opacity: .25 } },
+  walk: { layers: ["moon", "hills", "path", "cloud", "cloud"], target: ".cloud", movement: { xPercent: -90, opacity: .3 } }
+};
 
-  sceneTransition = panel.animate(
-    [
-      { opacity: 0.4, transform: "translateY(12px)" },
-      { opacity: 1, transform: "translateY(0)" }
-    ],
-    { duration: 360, easing: "ease-out" }
-  );
+function playScene(art, copy, scene) {
+  motion?.revert();
+  motion?.add("(prefers-reduced-motion: no-preference)", () => {
+    const timeline = window.gsap.timeline({ defaults: { duration: .55, ease: "power2.out" } });
+    timeline.from(art, { opacity: .3, y: 10 }, 0);
+    timeline.from(copy, { opacity: .15, y: 12, stagger: .08 }, .12);
+    timeline.from(art.querySelectorAll(scene.target), {
+      ...scene.movement,
+      duration: 1.7,
+      ease: "sine.inOut",
+      stagger: .15
+    }, .08);
+  });
+}
+
+function animateOpening() {
+  playScene(opening.querySelector(".hero-art"), opening.querySelectorAll(".eyebrow, h1, .lede, button"), {
+    target: ".sun-disc",
+    movement: { y: 65, opacity: .35 }
+  });
 }
 
 function addParagraph(copy) {
@@ -220,14 +241,20 @@ function render() {
     }
   }
 
-  const illustration = storyPanel.querySelector(".story-art");
-  illustration.replaceWith(illustration.cloneNode());
+  const scene = scenery[story.dataset.mood];
+  const layers = scene.layers.map(className => {
+    const element = document.createElement("span");
+    element.className = className;
+    return element;
+  });
+  storyArt.replaceChildren(...layers);
   title.focus({ preventScroll: true });
   window.scrollTo(0, 0);
-  animateScene(storyPanel);
+  playScene(storyArt, [title, ...text.children, ...options.children], scene);
 }
 
 start.hidden = false;
+animateOpening();
 start.addEventListener("click", () => {
   opening.hidden = true;
   story.hidden = false;
@@ -241,5 +268,5 @@ restart.addEventListener("click", () => {
   opening.hidden = false;
   start.focus({ preventScroll: true });
   window.scrollTo(0, 0);
-  animateScene(opening);
+  animateOpening();
 });
