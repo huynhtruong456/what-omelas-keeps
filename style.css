@@ -11,7 +11,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  overflow-wrap: break-word;
 }
 
 body {
@@ -21,13 +21,7 @@ body {
   font: 1.05rem/1.65 system-ui, sans-serif;
 }
 
-a {
-  color: inherit;
-}
-
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
+button:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 5px;
 }
@@ -46,15 +40,6 @@ summary:focus-visible {
   font-size: .9rem;
 }
 
-.mast a {
-  text-decoration: none;
-}
-
-.mast nav {
-  display: flex;
-  gap: clamp(.8rem, 3vw, 2rem);
-}
-
 .brand {
   font-family: Georgia, serif;
   font-weight: bold;
@@ -69,29 +54,6 @@ summary:focus-visible {
   min-height: 94svh;
   padding: 9rem clamp(1.4rem, 9vw, 9rem) 6rem;
   background: linear-gradient(90deg, #211525 0%, #2b1b2ce8 32%, #34213230 85%), radial-gradient(ellipse at 79% 31%, #ffd08b, #be735e 35%, #51324f 67%);
-}
-
-.sun {
-  position: absolute;
-  z-index: -1;
-  top: 22%;
-  right: 13%;
-  width: clamp(9rem, 26vw, 25rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #ffe0a1;
-  box-shadow: 0 0 85px #ffba7477;
-}
-
-.skyline {
-  position: absolute;
-  z-index: -1;
-  bottom: 0;
-  right: 0;
-  width: 73%;
-  height: 45%;
-  background: #291d32;
-  clip-path: polygon(0 100%, 0 86%, 10% 81%, 10% 57%, 15% 43%, 20% 57%, 20% 82%, 27% 78%, 27% 48%, 34% 28%, 41% 48%, 41% 74%, 49% 69%, 49% 40%, 53% 25%, 57% 40%, 57% 73%, 66% 75%, 66% 35%, 71% 11%, 76% 35%, 76% 70%, 85% 67%, 85% 54%, 92% 42%, 99% 54%, 99% 100%);
 }
 
 .eyebrow {
@@ -128,7 +90,6 @@ p {
   font-size: 1.2rem;
 }
 
-.button,
 button {
   display: inline-block;
   border: 1px solid var(--gold);
@@ -142,162 +103,218 @@ button {
   width: fit-content;
 }
 
-.button:hover,
 button:hover {
   background: #4a303b;
 }
 
-.scene {
-  padding: clamp(4rem, 10vw, 10rem) clamp(1.4rem, 9vw, 9rem);
+[hidden] {
+  display: none !important;
 }
 
-.split {
+.story {
+  --sky: #332138;
+  --horizon: #51324f;
+  min-height: 94svh;
+  padding: 8rem clamp(1.25rem, 7vw, 7rem) 4rem;
+  background:
+    radial-gradient(ellipse at 12% 24%, var(--sky), transparent 62%),
+    linear-gradient(150deg, var(--ground) 48%, var(--horizon));
+}
+
+.story-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(2rem, 8vw, 8rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(1.75rem, 6vw, 6rem);
+  max-width: 78rem;
+  margin-inline: auto;
 }
 
-.festival {
-  background: #30202c;
+.scene-copy h2 {
+  font-size: clamp(2.65rem, 5.5vw, 5.75rem);
 }
 
-.room {
-  background: #100e13;
+.scene-copy h2:focus {
+  outline: none;
 }
 
-.road {
-  background: linear-gradient(155deg, #211a27, #171219 60%);
-}
-
-.art {
-  min-height: 19rem;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid #ffffff25;
-}
-
-.lanterns {
-  background: radial-gradient(ellipse at 50% 120%, #be6b59, transparent 70%), #211724;
-  display: flex;
-  justify-content: space-evenly;
-  align-items: flex-start;
-  padding-top: 4rem;
-}
-
-.lanterns span {
-  width: 16%;
-  height: 5rem;
-  border-radius: 44%;
-  background: repeating-linear-gradient(90deg, #ffd48f 0 23%, #e7a860 25% 27%);
-  box-shadow: 0 0 2rem #ffad6599;
-  position: relative;
-}
-
-.lanterns span:nth-child(2) {
-  margin-top: 3rem;
-}
-
-.lanterns span::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  width: 1px;
-  height: 8rem;
-  bottom: 100%;
-  background: #be9676;
-}
-
-.door {
-  background: radial-gradient(ellipse at bottom, #382230, #100e13 65%);
-}
-
-.door span {
-  width: 6.5rem;
-  height: 12rem;
-  border: 2px solid #87665c;
-  border-bottom: 4px solid #f4bd72;
-  background: linear-gradient(95deg, #241a21, #120f15);
-  box-shadow: 0 10px 35px #f4bd7230;
-  position: relative;
-}
-
-.door span::after {
-  content: "";
-  position: absolute;
-  right: 14%;
-  top: 53%;
-  width: .45rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #b78a65;
-}
-
-details {
-  border-top: 1px solid #ffffff36;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-}
-
-summary {
-  cursor: pointer;
-  color: var(--gold);
+.scene-copy #chapter-text {
+  color: var(--soft);
 }
 
 .choices {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: .65rem;
-  margin-top: 1.5rem;
+  margin-block: 1.5rem;
 }
 
-.choices button[aria-pressed=true] {
-  background: var(--gold);
-  color: #201721;
+.choices button {
+  width: 100%;
+  max-width: 34rem;
+  text-align: left;
 }
 
-.response {
-  margin-block: 1.4rem 0;
-  min-height: 5.5rem;
+.restart {
+  border: 0;
+  background: transparent;
+  padding-inline: 0;
+  text-decoration: underline;
+  text-underline-offset: .25rem;
   color: var(--soft);
+}
+
+.restart:hover {
+  color: var(--ink);
+  background: transparent;
 }
 
 footer {
   border-top: 1px solid #ffffff30;
-  padding: 2rem clamp(1.4rem, 9vw, 9rem);
+  padding: 1.3rem clamp(1.25rem, 7vw, 7rem);
   color: var(--soft);
   font-size: .9rem;
 }
 
-footer p {
-  margin: .4rem 0;
-}
-
 @media (max-width: 680px) {
-  .split {
+  .mast {
+    gap: .2rem 1rem;
+  }
+
+  .hero {
+    background: linear-gradient(90deg, #211525ec, #2b1b2c95), radial-gradient(ellipse at 80% 28%, #ffd08b, #be735e 36%, #51324f 67%);
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 12vw, 5rem);
+  }
+
+  .story {
+    padding-top: 6.5rem;
+  }
+
+  .story-inner {
     grid-template-columns: 1fr;
   }
-  .art {
-    min-height: 14rem;
+
+
+}
+
+/* Each scene uses one painting from the image sheet. */
+.hero-art,
+.story-art {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #201824;
+}
+
+.hero-art {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 28%;
+  mask-image: linear-gradient(90deg, transparent, #000 43%);
+}
+
+.story-art {
+  align-self: start;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid #f8ecdc40;
+}
+
+.hero-art::before,
+.story-art::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 100cqh);
+  aspect-ratio: 1;
+  content: "";
+  translate: -50% -50%;
+  background-image: url("assets/omelas-scenes.jpg");
+  background-size: 400% 300%;
+  background-position: var(--paint-x, 0%) var(--paint-y, 0%);
+  background-repeat: no-repeat;
+  transform: scale(1.045);
+}
+
+.hero-art,
+.story-art {
+  container-type: size;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(90deg, #211525 15%, #211525db 38%, #21152517 85%);
+}
+
+.story[data-mood="festival"] { --paint-x: 33.3333%; --horizon: #573334; }
+.story[data-mood="square"] { --paint-x: 66.6667%; --horizon: #41383f; }
+.story[data-mood="secret"] { --paint-x: 100%; --horizon: #392823; }
+.story[data-mood="landing"] { --paint-y: 50%; --horizon: #312937; }
+.story[data-mood="room"] { --paint-x: 33.3333%; --paint-y: 50%; --horizon: #291b23; }
+.story[data-mood="bargain"] { --paint-x: 66.6667%; --paint-y: 50%; --horizon: #3b2822; }
+.story[data-mood="bakery"] { --paint-x: 100%; --paint-y: 50%; --horizon: #503129; }
+.story[data-mood="road"] { --paint-y: 100%; --horizon: #222d45; }
+.story[data-mood="stay"] { --paint-x: 33.3333%; --paint-y: 100%; --horizon: #3c2638; }
+.story[data-mood="walk"] { --paint-x: 66.6667%; --paint-y: 100%; --horizon: #1b263c; }
+
+@media (max-width: 680px) {
+  .hero-art {
+    inset-inline: 0;
+    mask-image: none;
   }
-  .hero {
-    background: linear-gradient(90deg, #211525e8, #2b1b2c9c), radial-gradient(ellipse at 80% 28%, #ffd08b, #be735e 36%, #51324f 67%);
+
+  .hero::before {
+    background: linear-gradient(90deg, #211525de, #21152580);
   }
-  .skyline {
-    width: 100%;
-    height: 34%;
+
+  .story-art {
+    height: clamp(12rem, 36svh, 21rem);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art::before,
+  .story-art::before {
+    animation: painting-push 4s ease-out both;
+  }
+
+  .story:is([data-mood="festival"], [data-mood="square"], [data-mood="bakery"]) .story-art::before {
+    animation-name: painting-pan;
+  }
+
+  .story:is([data-mood="secret"], [data-mood="room"], [data-mood="bargain"]) .story-art::before {
+    animation-name: painting-lamplight;
+  }
+
+  .story:is([data-mood="road"], [data-mood="walk"]) .story-art::before {
+    animation-name: painting-pullback;
   }
 }
 
-.ending-options {
-  border: 0;
-  padding: 0;
-  margin: 1.5rem 0 0;
+@keyframes painting-push {
+  from { transform: scale(1.045); }
+  to { transform: scale(1.13); }
+}
+
+@keyframes painting-pan {
+  from { transform: scale(1.11) translateX(-2%); }
+  to { transform: scale(1.11) translateX(2%); }
+}
+
+@keyframes painting-lamplight {
+  0% { transform: scale(1.045); filter: brightness(.83); }
+  46% { filter: brightness(1.06); }
+  64% { filter: brightness(.96); }
+  100% { transform: scale(1.12); filter: brightness(1.04); }
+}
+
+@keyframes painting-pullback {
+  from { transform: scale(1.17); }
+  to { transform: scale(1.045); }
 }
