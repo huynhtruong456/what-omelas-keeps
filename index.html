@@ -7,37 +7,36 @@
     <title>What Omelas Keeps</title>
     <link rel="stylesheet" href="style.css">
     <script src="assets/gsap.min.js" defer></script>
+    <script src="scenery.js" defer></script>
     <script src="story.js" defer></script>
   </head>
   <body>
     <header class="mast">
-      <span class="brand">What Omelas Keeps</span>
+      <span class="brand">Omelas</span>
       <span>ENGL 1302 · Human as Spectacle</span>
     </header>
 
     <main>
       <section class="hero" id="opening" aria-labelledby="title">
-        <div class="hero-art scenery" aria-hidden="true">
-          <span class="sun-disc"></span>
-          <span class="rooftops"></span>
-          <span class="sea"></span>
+        <div class="opening-copy">
+          <h1 id="title">What <br>Omelas <br>Keeps</h1>
+          <p class="lede">You arrive in Omelas on the morning of the festival. All you know about the city is what the invitation said: come hungry, wear comfortable shoes, and leave room for dancing.</p>
+          <button type="button" class="button" id="start" hidden>Enter the city</button>
+          <noscript><p>Turn on JavaScript to make choices and play the story.</p></noscript>
         </div>
-        <p class="eyebrow">The Summer Festival</p>
-        <h1 id="title">What<br>Omelas Keeps</h1>
-        <p class="lede">You arrive in Omelas on the morning of the festival. All you know about the city is what the invitation said: come hungry, wear comfortable shoes, and leave room for dancing.</p>
-        <button type="button" class="button" id="start" hidden>Enter the city</button>
-        <noscript><p>Turn on JavaScript to make choices and play the story.</p></noscript>
+        <div class="hero-art scenery" aria-hidden="true">
+        </div>
       </section>
 
       <section class="story" id="story" aria-labelledby="chapter-title" hidden>
         <div class="story-inner">
-          <div class="story-art scenery" aria-hidden="true"></div>
           <div class="scene-copy">
             <h2 id="chapter-title" tabindex="-1"></h2>
             <div id="chapter-text"></div>
             <div class="choices" id="choices" role="group" aria-label="Your choices"></div>
             <button type="button" class="restart" id="restart">Start over</button>
           </div>
+          <div class="story-art scenery" aria-hidden="true"></div>
         </div>
       </section>
     </main>
@@ -45,5 +44,6 @@
     <footer>
       <p>An interactive response to Ursula K. Le Guin’s <cite>The Ones Who Walk Away from Omelas</cite>.</p>
     </footer>
+    <div class="scene-transition" id="scene-transition" aria-hidden="true"></div>
   </body>
 </html>

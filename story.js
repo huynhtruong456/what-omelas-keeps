@@ -161,43 +161,75 @@ const options = document.querySelector("#choices");
 const start = document.querySelector("#start");
 const restart = document.querySelector("#restart");
 const storyArt = story.querySelector(".story-art");
+const transitionLayer = document.querySelector("#scene-transition");
 const motion = window.gsap?.matchMedia();
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let chapterIndex = 0;
 let decisions = {};
+let sceneTransition;
 
-const scenery = {
-  festival: { layers: ["rooftops", "lantern", "lantern", "lantern"], target: ".lantern", movement: { rotation: -9, opacity: .55 } },
-  square: { layers: ["rooftops", "banner", "fountain"], target: ".banner", movement: { skewX: -12, scaleX: .82 } },
-  secret: { layers: ["stairs", "doorway", "light-beam"], target: ".light-beam", movement: { opacity: .2, scaleX: .65 } },
-  landing: { layers: ["doorway", "latch"], target: ".latch", movement: { x: -7, opacity: .45 } },
-  room: { layers: ["doorway", "light-beam", "cup"], target: ".light-beam", movement: { x: -24, opacity: .18 } },
-  bargain: { layers: ["counter", "candle"], target: ".candle", movement: { scaleY: .75, opacity: .55 } },
-  bakery: { layers: ["counter", "loaf", "loaf", "steam"], target: ".steam", movement: { y: 22, opacity: .1 } },
-  road: { layers: ["moon", "hills", "path", "cloud"], target: ".cloud", movement: { xPercent: -70, opacity: .35 } },
-  stay: { layers: ["counter", "cup", "ripple"], target: ".ripple", movement: { scaleX: .3, opacity: .25 } },
-  walk: { layers: ["moon", "hills", "path", "cloud", "cloud"], target: ".cloud", movement: { xPercent: -90, opacity: .3 } }
-};
+function changeScene(showScene, direction = "forward") {
+  if (sceneTransition) return;
+  if (!window.gsap || reducedMotion.matches) {
+    showScene();
+    return;
+  }
 
-function playScene(art, copy, scene) {
+  const [entryEdge, exitEdge] = direction === "forward" ? ["left", "right"] : ["right", "left"];
+  sceneTransition = window.gsap.timeline({
+    defaults: { ease: "power3.inOut" },
+    onComplete: () => { sceneTransition = undefined; }
+  });
+  sceneTransition
+    .set(transitionLayer, { autoAlpha: 1, scaleX: 0, transformOrigin: entryEdge })
+    .to(transitionLayer, { scaleX: 1, duration: .26 })
+    .call(showScene)
+    .set(transitionLayer, { transformOrigin: exitEdge })
+    .to(transitionLayer, { scaleX: 0, duration: .44, ease: "expo.out" })
+    .set(transitionLayer, { autoAlpha: 0 });
+}
+
+reducedMotion.addEventListener("change", ({ matches }) => {
+  if (matches) sceneTransition?.progress(1);
+});
+
+function playScene(art, copy, mood) {
   motion?.revert();
+  const canvas = document.createElement("canvas");
+  art.replaceChildren(canvas);
+  const draw = createScenery(canvas, mood);
+  draw(0);
+  if (mood === "road") {
+    const city = document.createElement("canvas");
+    city.className = "city-preview";
+    createScenery(city, "harbor")(0);
+    art.append(city);
+  }
+  if (mood === "room") {
+    const illuminate = event => {
+      const bounds = canvas.getBoundingClientRect();
+      art.style.setProperty("--beam-x", (event.clientX - bounds.left) + "px");
+      art.style.setProperty("--beam-y", (event.clientY - bounds.top) + "px");
+    };
+    canvas.addEventListener("pointermove", illuminate);
+    canvas.addEventListener("pointerdown", illuminate);
+  }
   motion?.add("(prefers-reduced-motion: no-preference)", () => {
-    const timeline = window.gsap.timeline({ defaults: { duration: .55, ease: "power2.out" } });
-    timeline.from(art, { opacity: .3, y: 10 }, 0);
-    timeline.from(copy, { opacity: .15, y: 12, stagger: .08 }, .12);
-    timeline.from(art.querySelectorAll(scene.target), {
-      ...scene.movement,
-      duration: 1.7,
-      ease: "sine.inOut",
-      stagger: .15
-    }, .08);
+    const clock = { time: 0 };
+    const timeline = window.gsap.timeline();
+    if (mood === "secret") {
+      timeline.from(title, { filter: "blur(7px)", duration: .75 }, 0);
+    }
+    timeline.from(copy, { opacity: .25, y: 12, duration: .5, stagger: .06 }, 0);
+    timeline.to(clock, {
+      time: 4.8, duration: 4.8, ease: "none",
+      onUpdate: () => draw(clock.time)
+    }, 0);
   });
 }
 
 function animateOpening() {
-  playScene(opening.querySelector(".hero-art"), opening.querySelectorAll(".eyebrow, h1, .lede, button"), {
-    target: ".sun-disc",
-    movement: { y: 65, opacity: .35 }
-  });
+  playScene(opening.querySelector(".hero-art"), opening.querySelectorAll("h1, .lede, button"), "harbor");
 }
 
 function addParagraph(copy) {
@@ -214,6 +246,8 @@ function render() {
   if (choiceKeys[chapterIndex] === "price" && decisions.child === "leave") {
     chapter = squareScene;
   }
+  storyArt.removeAttribute("style");
+  delete story.dataset.preview;
   const ending = endings[decisions.ending];
   text.replaceChildren();
   options.replaceChildren();
@@ -232,41 +266,48 @@ function render() {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = copy;
+      if (chapter.mood === "road") {
+        const preview = () => { story.dataset.preview = value; };
+        const clear = () => { delete story.dataset.preview; };
+        button.addEventListener("pointerenter", preview);
+        button.addEventListener("focus", preview);
+        button.addEventListener("blur", clear);
+        button.addEventListener("pointerleave", clear);
+      }
       button.addEventListener("click", () => {
-        decisions[choiceKeys[chapterIndex]] = value;
-        if (chapterIndex < chapters.length - 1) chapterIndex += 1;
-        render();
+        changeScene(() => {
+          decisions[choiceKeys[chapterIndex]] = value;
+          if (chapterIndex < chapters.length - 1) chapterIndex += 1;
+          render();
+        });
       });
       options.append(button);
     }
   }
 
-  const scene = scenery[story.dataset.mood];
-  const layers = scene.layers.map(className => {
-    const element = document.createElement("span");
-    element.className = className;
-    return element;
-  });
-  storyArt.replaceChildren(...layers);
   title.focus({ preventScroll: true });
   window.scrollTo(0, 0);
-  playScene(storyArt, [title, ...text.children, ...options.children], scene);
+  playScene(storyArt, [title, ...text.children, ...options.children], story.dataset.mood);
 }
 
 start.hidden = false;
 animateOpening();
 start.addEventListener("click", () => {
-  opening.hidden = true;
-  story.hidden = false;
-  render();
+  changeScene(() => {
+    opening.hidden = true;
+    story.hidden = false;
+    render();
+  });
 });
 
 restart.addEventListener("click", () => {
-  chapterIndex = 0;
-  decisions = {};
-  story.hidden = true;
-  opening.hidden = false;
-  start.focus({ preventScroll: true });
-  window.scrollTo(0, 0);
-  animateOpening();
+  changeScene(() => {
+    chapterIndex = 0;
+    decisions = {};
+    story.hidden = true;
+    opening.hidden = false;
+    start.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    animateOpening();
+  }, "back");
 });
