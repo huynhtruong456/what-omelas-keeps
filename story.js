@@ -1,76 +1,76 @@
 const chapters = [
   {
-    title: "You have the whole afternoon.",
+    title: "The festival",
     mood: "festival",
     text: () => [
-      "Someone at the gate ties a yellow ribbon around your wrist. A baker presses a warm roll into your hand and waves away your money. For the first time in weeks, there’s nowhere you’re supposed to be.",
-      "Horses are gathering on the field. Musicians are setting up by the fountain. The streets above the harbor are open for wandering."
+      "The streets are full of people when you get there. A baker gives you a free roll and tells you that everything is free today because of the festival.",
+      "He says the horse race is about to start and there is music by the fountain. If you don’t like crowds, you can walk up the hill and look at the harbor."
     ],
     choices: [
       ["race", "Watch the horse race"],
-      ["music", "Listen to the musicians"],
-      ["explore", "Explore the city"]
+      ["music", "Listen to the music"],
+      ["explore", "Walk up the hill"]
     ]
   },
   {
-    title: "People make room for you here.",
+    title: "Meeting Anna",
     mood: "square",
     text: ({ festival }) => [
       festivalMemories[festival].scene,
-      "Later, you help a woman named Mara carry a tray of cups up to the square. She tells you to keep one. You offer to find her tomorrow and return it. She says she hopes you do."
+      "Afterward you go to the main square, where a woman named Anna is giving out water. She gives you a cup and you start talking. She has lived in Omelas her whole life and says she has never wanted to move. When she starts cleaning up, you stay to talk some more."
     ],
     choices: [
-      ["trust", "Take the city’s kindness at face value"],
-      ["doubt", "Ask Mara if life here is always like this"]
+      ["trust", "Help Anna put the cups away"],
+      ["doubt", "Ask Anna if anything bad ever happens here"]
     ]
   },
   {
-    title: "Someone calls from downstairs.",
+    title: "The basement",
     mood: "secret",
     text: ({ city }) => [
       city === "trust"
-        ? "Mara offers to show you where the cups go. Halfway down the stairs, you hear a child call out. You ask if someone got locked in by mistake."
-        : "Mara’s smile fades. She takes you through a service door beneath the square. Halfway down the stairs, you hear a child call out.",
-      "“We keep a child in that room,” Mara says. You wait for her to tell you who’s coming to let them out. She puts her hand on the latch and waits for you to answer."
+        ? "The cups go in the basement of a building next to the square. While you are carrying them down the stairs, you hear a child crying behind a door. You ask Anna if someone got locked in."
+        : "Anna says there is one thing, and that visitors should probably know about it. She takes you to the basement of a building next to the square. On the way down the stairs you hear a child crying behind a door.",
+      "Anna tells you that the child lives there and is not allowed to come out. She says everyone in Omelas knows about it, and most people come to see the child at least once. She asks if you want to look."
     ],
     choices: [
-      ["see", "Ask to see the child"],
-      ["listen", "Stay outside and ask Mara to explain"]
+      ["see", "Look at the child"],
+      ["listen", "Stay outside and ask her to explain"]
     ]
   },
   {
-    title: "The child watches your cup.",
+    title: "The child",
     mood: "room",
     text: () => [
-      "Mara opens the door. The child turns toward the light. Their eyes settle on the cup you’re still holding. You move to set it down and Mara puts her hand out.",
-      "Upstairs, the crowd starts a song you heard someone humming earlier. You recognize it by the second line."
+      "Anna opens the door. The room is about the size of a closet and it smells terrible. The child is sitting on the floor and is so thin that you can’t tell how old they are. They say, “I will be good. Please let me out.”",
+      "Anna doesn’t answer the child. You are standing in the doorway with your cup of water, staring, and you realize this is what every other visitor does too."
     ],
     choices: [
       ["help", "Offer the child your water"],
-      ["why", "Ask who decided the child had to stay"],
-      ["leave", "Go back up the steps"]
+      ["why", "Ask who decided this"],
+      ["leave", "Go back upstairs"]
     ]
   },
   {
-    title: "Mara tells you what the city believes.",
+    title: "The deal",
     mood: "bargain",
     text: ({ child }) => [
       childReactions[child],
-      "Mara says that if anyone frees the child or eases their suffering, the city’s good fortune will end. She names the harvest, the peace, and the lives people have built here. Then she asks whether you’d risk those lives."
+      "Anna explains that Omelas is only a happy place because this child is miserable. If anyone lets the child out, or is even kind to them, the whole city loses everything it has. She says thousands of people would suffer instead of one, and she asks what you think."
     ],
     choices: [
-      ["accept", "Tell Mara you accept the bargain"],
-      ["oppose", "Tell Mara the bargain is wrong"],
-      ["unsure", "Tell Mara you need time to think"]
+      ["accept", "Say you accept the deal"],
+      ["oppose", "Say the deal is wrong"],
+      ["unsure", "Say you don’t know"]
     ]
   },
   {
-    title: "The road is open.",
+    title: "Stay or leave",
     mood: "road",
     text: ({ festival, child, price }) => [
       (child === "leave" ? bakerReactions : priceReactions)[price],
       festivalMemories[festival].return,
-      "Behind you, someone calls your name. You can go back and answer, or follow the road out past the last house."
+      "It is getting late and you have to decide what to do. You can stay in Omelas and have a good life here like everyone else, or you can take the road out of the city."
     ],
     choices: [
       ["stay", "Stay in Omelas"],
@@ -81,74 +81,84 @@ const chapters = [
 
 const festivalMemories = {
   race: {
-    scene: "At the race, a boy stands on a bench to see the gray mare. When she wins, he turns to you like you had something to do with it.",
-    return: "At the track, the boy who cheered for the gray mare is keeping your place on the bench."
+    scene: "You find a seat at the race next to a boy and his dad. The boy tells you to cheer for the gray horse because she is the fastest, and he turns out to be right.",
+    return: "On your way through the city you see the boy from the race with his dad. He waves at you. You wonder if he has been told about the child yet."
   },
   music: {
-    scene: "At the fountain, a drummer stops to show you the beat. You spend half a song getting it wrong. When you finally catch it, she grins and keeps playing.",
-    return: "From the fountain, you hear the drummer counting in the song you learned."
+    scene: "You sit by the fountain and listen to the band for about an hour. One of the drummers lets you try her drum between songs, even though you have never played before.",
+    return: "On your way through the city you pass the fountain, and the band is still playing. You wonder how the drummer can have so much fun when she knows about the child."
   },
   explore: {
-    scene: "Above the harbor, a painter asks you to hold the end of a blue banner. By the time it’s hung, you can see it from halfway down the hill.",
-    return: "The blue banner you helped hang is still moving above the harbor."
+    scene: "You walk up the hill, and an old man shows you the best place to see the harbor. He points out his house and the school where he used to teach.",
+    return: "On your way through the city you see the old man from the hill. He was a teacher, so you wonder if he had to explain the child to his students."
   }
 };
 
 const childReactions = {
-  help: "You tell Mara the child can have your water. She asks you to bring the cup upstairs. You can still feel the water move when you stop.",
-  why: "You ask who decided this. Mara says her mother brought her down these same stairs. She can’t tell you who brought her mother.",
-  knock: "You tap twice. After a moment, there’s a single tap from inside. You raise your hand again, but Mara puts her palm flat against the door.",
-  guard: "Mara shows you the key on her ring. The caretaker trusts her to lock up when she brings visitors. Your hand moves toward it before you know what you’d say if she asked why."
+  help: "You hold out your cup to the child, but Anna pulls your arm back and shuts the door. She says the child gets food and water every day, but nobody is allowed to do anything nice for them.",
+  why: "You ask Anna who decided this. She says nobody knows, because it started a long time before she was born. Her parents told her about it when she was ten.",
+  knock: "You try to knock on the door, but Anna stops you. She says that letting the child know someone cares would count as being kind, and that is against the rules.",
+  guard: "Anna says she has a key, and so do a lot of other people. Any of them could let the child out, but nobody ever has."
 };
 
 const outsideScene = {
-  title: "The latch stays shut.",
+  title: "Outside the door",
   mood: "landing",
   text: () => [
-    "Mara takes her hand off the latch and sits beside you on the landing. She tells you how long the child has been here. You try to count the summers and realize she’s still talking.",
-    "Through the door, you hear a scrape and then silence. There’s room to sit beside the door if you want to get closer."
+    "You tell Anna you don’t want to look. She says that’s fine, because some people in Omelas never do. They just know the child is there.",
+    "You sit down on the stairs. You can still hear the child through the door, so not looking doesn’t help very much."
   ],
   choices: [
-    ["knock", "Knock so the child knows someone is there"],
-    ["guard", "Ask Mara who keeps the key"],
-    ["leave", "Go back up to the square"]
+    ["knock", "Knock so the child knows you’re there"],
+    ["guard", "Ask Anna who has the key"],
+    ["leave", "Go back upstairs"]
   ]
 };
 
 const squareScene = {
-  title: "You find the baker again.",
+  title: "The baker",
   mood: "bakery",
   text: () => [
-    "Mara stays downstairs. In the square, you find the baker who gave you the roll. You ask if he knows about the room. He wraps a loaf without looking up. “Everyone who gives you bread here knows.”",
-    "He tells you what the city believes will happen if anyone frees the child or eases their suffering. He folds the paper over the loaf and asks if you’d risk the harvest. His hands shake when he ties the string."
+    "You leave Anna in the basement and go back to the baker who gave you the roll. You ask him if he knows about the child. He says yes, and that he went to see the child when he was twelve and was upset about it for months.",
+    "He explains that Omelas is only a happy place because the child is miserable. If anyone lets the child out, or is even kind to them, the whole city loses everything it has. He has three kids of his own, and he asks what you would do."
   ],
   choices: [
-    ["accept", "Tell the baker you accept the bargain"],
-    ["oppose", "Tell the baker the bargain is wrong"],
-    ["unsure", "Leave without giving the baker an answer"]
+    ["accept", "Say you accept the deal"],
+    ["oppose", "Say the deal is wrong"],
+    ["unsure", "Say you don’t know"]
   ]
 };
 
 const bakerReactions = {
-  accept: "The baker puts the loaf in your hands. You were hungry when you arrived. You try to remember when that changed.",
-  oppose: "The baker looks down at the loaf. By the time he looks up, there’s a customer standing where you were.",
-  unsure: "You let the baker finish his knot. He sets the loaf on the counter between you. Neither of you reaches for it."
+  accept: "You tell the baker you would probably do the same thing. He says most people end up thinking that way.",
+  oppose: "You tell the baker it’s wrong to do that to a child for any reason. He says he used to think so too, but then he had a family to worry about.",
+  unsure: "You tell the baker you don’t know. He says it took him a long time to get used to it."
 };
 
 const priceReactions = {
-  accept: "You tell Mara you understand why she’d protect the city. She thanks you. You had expected the conversation to feel finished after that.",
-  oppose: "You tell Mara the festival can’t justify the locked room. She looks as if she wants to answer. When you turn to go, she lets you.",
-  unsure: "You ask Mara for a little time. She says you can take as long as you like. The child will still be there when you’re ready."
+  accept: "You tell Anna that you understand, and that one person suffering is better than thousands. She says most people end up thinking that way.",
+  oppose: "You tell Anna it’s wrong to do that to a child for any reason. She says she was angry too when she first found out, but she got used to it.",
+  unsure: "You tell Anna you don’t know what to think. She says that’s normal and it took her a few years."
 };
 
 const endings = {
   stay: {
     title: "You stay in Omelas.",
-    text: "Mara finds you at the edge of the square and asks if you’ll help with the cups again tomorrow. You say yes. Before you put yours down, you drink the water."
+    answer: {
+      accept: "You already said you accept the deal, so staying makes sense. You still feel bad about it sometimes.",
+      oppose: "You said the deal was wrong, but you stay anyway because life here is so good. You feel like a hypocrite at first.",
+      unsure: "You still don’t know what you think about the deal, but by staying you are going along with it."
+    },
+    text: "You get a job and make friends, and the next summer you help Anna give out water at the festival. The child is still in the basement. You think about them less than you used to."
   },
   walk: {
     title: "You walk away from Omelas.",
-    text: "Beyond the last house, you finish the water and carry the empty cup with you. The child is still in the room. You keep walking as the light goes out of the road."
+    answer: {
+      accept: "You said you accept the deal, but you can’t live there after hearing that child.",
+      oppose: "You said the deal was wrong, so you don’t want to be part of it anymore.",
+      unsure: "You still don’t know what the right answer is, but you know you can’t be happy there."
+    },
+    text: "You walk past the last houses and keep going toward the mountains. You don’t know where you will end up. Leaving means you aren’t living off the child anymore, but it doesn’t help the child, who is still locked in the basement."
   }
 };
 
@@ -229,7 +239,7 @@ function playScene(art, copy, mood) {
 }
 
 function animateOpening() {
-  playScene(opening.querySelector(".hero-art"), opening.querySelectorAll("h1, .lede, button"), "harbor");
+  playScene(opening.querySelector(".hero-art"), opening.querySelectorAll("h1, .byline, .lede, button"), "harbor");
 }
 
 function addParagraph(copy) {
@@ -256,6 +266,7 @@ function render() {
   if (ending) {
     story.dataset.mood = decisions.ending === "stay" ? "stay" : "walk";
     title.textContent = ending.title;
+    addParagraph(ending.answer[decisions.price]);
     addParagraph(ending.text);
   } else {
     story.dataset.mood = chapter.mood;

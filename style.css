@@ -78,6 +78,7 @@ h2 {
   line-height: 1.08;
   text-wrap: balance;
 }
+.byline { margin: 1.2rem 0 0; color: var(--gold); font: 600 1.1rem/1.4 system-ui, sans-serif; }
 .lede { max-width: 34ch; margin: 1.45rem 0; }
 #chapter-text p { margin: 1rem 0; }
 button {
@@ -103,7 +104,7 @@ button:hover { background: var(--paper); }
   background: transparent;
   border-bottom: 1px solid #fff3da70;
 }
-.choices button:hover, .restart:hover { color: black; }
+.choices button:hover, .restart:hover { color: var(--night); background: var(--paper); }
 .restart {
   width: fit-content;
   border: 0;
